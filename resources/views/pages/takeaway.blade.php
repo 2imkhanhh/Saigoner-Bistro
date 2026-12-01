@@ -1,24 +1,33 @@
 @extends('layouts.app')
 
-@section('title', 'Take Away — Saigoner Bistro')
+@section('title', 'Take Away — ' . ($siteSettings['site_name'] ?? 'Saigoner Bistro'))
+
+@php
+    $hero = $sections['hero'] ?? null;
+    $stepsSection = $sections['steps'] ?? null;
+    $cta = $sections['cta'] ?? null;
+    $steps = $stepsSection?->extra_data['steps'] ?? [];
+@endphp
 
 @section('content')
     <!-- Cover Hero -->
     <section class="sb-page-hero" style="min-height: 58vh;">
-        <img src="{{ asset('images/gallery/bistro-wide.jpg') }}" alt="Saigoner Bistro Take Away" class="sb-page-hero-bg">
+        <img src="{{ asset($hero?->image_path ?? 'images/gallery/bistro-wide.jpg') }}" alt="{{ $hero?->title ?? 'Saigoner Bistro Take Away' }}" class="sb-page-hero-bg">
         <div class="sb-page-hero-overlay"></div>
         <div class="container sb-page-hero-content text-center">
             <div class="mx-auto reveal-up" style="max-width: 720px;">
-                <span class="sb-eyebrow mb-3" style="background-color: rgba(181,32,37,0.32); border-color: rgba(184,137,64,0.45); color: #ffdda6;">
-                    Bestil · Afhent · Enjoy
-                </span>
-                <h1 class="mb-3">Velkommen til vores Take Away</h1>
-                <p class="lead mb-4" style="color: rgba(255, 235, 204, 0.9);">
-                    Nyd Saigons autentiske smage hjemme i stuen. Bestil nemt online og afhent frisklavet mad direkte fra vores køkken på Øster Farimagsgade 12.
-                </p>
-                <a href="https://ws.ditbetalingssystem.dk/takeaway/order/1700002963a49da13542e0726b7bb758,c4ca4238a0b923820dcc509a6f75849b"
+                @if($hero?->eyebrow)
+                    <span class="sb-eyebrow mb-3" style="background-color: rgba(181,32,37,0.32); border-color: rgba(184,137,64,0.45); color: #ffdda6;">
+                        {{ $hero->eyebrow }}
+                    </span>
+                @endif
+                <h1 class="mb-3">{{ $hero?->title }}</h1>
+                @if($hero?->subtitle)
+                    <p class="lead mb-4" style="color: rgba(255, 235, 204, 0.9);">{{ $hero->subtitle }}</p>
+                @endif
+                <a href="{{ $siteSettings['takeaway_url'] ?? '#' }}"
                    target="_blank" rel="noopener noreferrer" class="btn btn-sb-coral btn-lg px-5">
-                    <i class="bi bi-bag-check me-2"></i>Bestil nu
+                    <i class="bi bi-bag-check me-2"></i>{{ $hero?->cta_text ?? 'Bestil nu' }}
                 </a>
             </div>
         </div>
@@ -27,44 +36,22 @@
     <!-- 3 Easy Steps -->
     <section class="sb-section sb-pattern-tile">
         <div class="container">
-            <div class="row g-4">
-                <div class="col-md-4 reveal-up">
-                    <div class="sb-card p-4 h-100 text-center">
-                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-                             style="width: 62px; height: 62px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
-                            <i class="bi bi-phone fs-3"></i>
+            @if(count($steps) > 0)
+                <div class="row g-4">
+                    @foreach($steps as $step)
+                        <div class="col-md-4 reveal-up">
+                            <div class="sb-card p-4 h-100 text-center">
+                                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                                     style="width: 62px; height: 62px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
+                                    <i class="bi {{ $step['icon'] ?? 'bi-check2-circle' }} fs-3"></i>
+                                </div>
+                                <h4 class="mb-2">{{ $step['title'] ?? '' }}</h4>
+                                <p class="mb-0 small" style="color: var(--sb-ink-muted);">{{ $step['desc'] ?? '' }}</p>
+                            </div>
                         </div>
-                        <h4 class="mb-2">1. Bestil online</h4>
-                        <p class="mb-0 small" style="color: var(--sb-ink-muted);">
-                            Vælg dine foretrukne tapasretter og hovedretter via vores online bestillingssystem.
-                        </p>
-                    </div>
+                    @endforeach
                 </div>
-                <div class="col-md-4 reveal-up">
-                    <div class="sb-card p-4 h-100 text-center">
-                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-                             style="width: 62px; height: 62px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
-                            <i class="bi bi-shop fs-3"></i>
-                        </div>
-                        <h4 class="mb-2">2. Afhent i København Ø</h4>
-                        <p class="mb-0 small" style="color: var(--sb-ink-muted);">
-                            Hent din ordre varm og frisklavet på Øster Farimagsgade 12 ved Kartoffelrækkerne.
-                        </p>
-                    </div>
-                </div>
-                <div class="col-md-4 reveal-up">
-                    <div class="sb-card p-4 h-100 text-center">
-                        <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-                             style="width: 62px; height: 62px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
-                            <i class="bi bi-heart fs-3"></i>
-                        </div>
-                        <h4 class="mb-2">3. Enjoy</h4>
-                        <p class="mb-0 small" style="color: var(--sb-ink-muted);">
-                            Del en farverig vietnamesisk smagsoplevelse derhjemme med familie og venner.
-                        </p>
-                    </div>
-                </div>
-            </div>
+            @endif
 
             <div class="sb-menu-frame mt-5 reveal-up">
                 <span class="sb-corner sb-corner--tl"></span>
@@ -74,15 +61,15 @@
 
                 <div class="row align-items-center g-4">
                     <div class="col-lg-8">
-                        <h3 class="mb-2 font-display">Klar til at bestille?</h3>
-                        <p class="mb-0" style="color: var(--sb-ink-muted);">
-                            Du kan også se hele menukortet inden du bestiller, eller ringe til os på <strong>+45 4114 2100</strong> hvis du har spørgsmål til allergener eller større selskaber.
-                        </p>
+                        <h3 class="mb-2 font-display">{{ $cta?->title }}</h3>
+                        @if($cta?->subtitle)
+                            <p class="mb-0" style="color: var(--sb-ink-muted);">{{ $cta->subtitle }}</p>
+                        @endif
                     </div>
                     <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
-                        <a href="{{ route('menu') }}" class="btn btn-sb-outline">Se menukort</a>
-                        <a href="https://ws.ditbetalingssystem.dk/takeaway/order/1700002963a49da13542e0726b7bb758,c4ca4238a0b923820dcc509a6f75849b"
-                           target="_blank" rel="noopener noreferrer" class="btn btn-sb-coral">Bestil nu</a>
+                        <a href="{{ route('menu') }}" class="btn btn-sb-outline">{{ $cta?->extra_data['secondary_cta_text'] ?? 'Se menukort' }}</a>
+                        <a href="{{ $siteSettings['takeaway_url'] ?? '#' }}"
+                           target="_blank" rel="noopener noreferrer" class="btn btn-sb-coral">{{ $cta?->cta_text ?? 'Bestil nu' }}</a>
                     </div>
                 </div>
             </div>
