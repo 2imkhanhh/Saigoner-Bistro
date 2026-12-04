@@ -67,9 +67,6 @@
                     <div class="col-md-6 reveal-up">
                         <div class="sb-menu-sheet" data-lightbox-src="{{ asset($page->image_path) }}"
                             data-lightbox-caption="{{ $page->title }}">
-                            <span class="sb-menu-sheet-tag">
-                                <i class="bi bi-zoom-in me-1"></i> Side {{ $loop->iteration }} / {{ $menuPages->count() }}
-                            </span>
                             <img src="{{ asset($page->image_path) }}" alt="{{ $page->title }}" loading="lazy">
                         </div>
                     </div>
