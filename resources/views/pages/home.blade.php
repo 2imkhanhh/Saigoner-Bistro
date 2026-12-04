@@ -154,8 +154,8 @@
 
                 <div class="col-lg-7 reveal-up">
                     <div class="row g-3">
-                        @foreach ($aboutGallery as $index => $photo)
-                            <div class="col-6 col-md-4 {{ in_array($index % 6, [1, 4], true) ? 'mt-md-4' : '' }}">
+                        @foreach ($aboutGallery as $photo)
+                            <div class="col-6 col-md-4">
                                 <div class="sb-photo-tile" style="aspect-ratio: 4/5;"
                                     data-lightbox-src="{{ asset($photo->image_path) }}"
                                     data-lightbox-caption="{{ $photo->caption ?? 'Saigoner Bistro' }}">
