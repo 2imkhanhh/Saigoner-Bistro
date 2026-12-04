@@ -60,7 +60,6 @@ const extraLabels = {
     info_right_text: 'Nội dung cột thông tin phải',
     stamp_top: 'Con dấu — Dòng trên',
     stamp_mid: 'Con dấu — Dòng giữa',
-    stamp_bottom: 'Con dấu — Dòng dưới',
     signature: 'Chữ ký cuối bài',
     location_tag: 'Nhãn địa điểm bên phải',
     chef_attribution: 'Tên tác giả trích dẫn',

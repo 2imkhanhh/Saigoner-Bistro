@@ -14,11 +14,20 @@ class SectionController extends Controller
 {
     public function index(): Response
     {
+        $sections = PageSection::query()
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->get()
+            ->each(function (PageSection $section) {
+                if (is_array($section->extra_data) && array_key_exists('stamp_bottom', $section->extra_data)) {
+                    $extra = $section->extra_data;
+                    unset($extra['stamp_bottom']);
+                    $section->extra_data = $extra;
+                }
+            });
+
         return Inertia::render('Admin/Sections', [
-            'sections' => PageSection::query()
-                ->orderBy('sort_order')
-                ->orderBy('id')
-                ->get(),
+            'sections' => $sections,
         ]);
     }
 
@@ -34,13 +43,18 @@ class SectionController extends Controller
             'image' => ['nullable', 'image', 'max:8192'],
         ]);
 
+        $extraData = $validated['extra_data'] ?? $section->extra_data;
+        if (is_array($extraData)) {
+            unset($extraData['stamp_bottom']);
+        }
+
         $payload = [
             'eyebrow' => $validated['eyebrow'] ?? null,
             'title' => $validated['title'] ?? null,
             'subtitle' => $validated['subtitle'] ?? null,
             'body' => $validated['body'] ?? null,
             'cta_text' => $validated['cta_text'] ?? null,
-            'extra_data' => $validated['extra_data'] ?? $section->extra_data,
+            'extra_data' => $extraData,
         ];
 
         if ($request->hasFile('image')) {

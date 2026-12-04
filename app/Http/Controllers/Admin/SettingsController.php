@@ -15,7 +15,10 @@ class SettingsController extends Controller
 {
     public function index(): Response
     {
-        $settings = SiteSetting::query()->orderBy('sort_order')->get();
+        $settings = SiteSetting::query()
+            ->where('key', '!=', 'culinary_tags')
+            ->orderBy('sort_order')
+            ->get();
         $hours = OpeningHour::query()->orderBy('sort_order')->orderBy('id')->get();
 
         return Inertia::render('Admin/Settings', [
@@ -28,8 +31,6 @@ class SettingsController extends Controller
     {
         $data = $request->validate([
             'values' => ['required', 'array'],
-            'culinary_tags' => ['nullable', 'array'],
-            'culinary_tags.*' => ['nullable', 'string', 'max:80'],
             'images' => ['nullable', 'array'],
             'images.*' => ['nullable', 'image', 'max:5120'],
             'hours' => ['nullable', 'array'],
@@ -44,17 +45,6 @@ class SettingsController extends Controller
             if ($setting && ! in_array($setting->type, ['image', 'json'], true)) {
                 $setting->update(['value' => $value]);
             }
-        }
-
-        if ($request->has('culinary_tags')) {
-            $tags = array_values(array_filter(array_map(
-                fn ($t) => trim((string) $t),
-                $data['culinary_tags'] ?? []
-            )));
-
-            SiteSetting::where('key', 'culinary_tags')->update([
-                'value' => json_encode($tags, JSON_UNESCAPED_UNICODE),
-            ]);
         }
 
         if ($request->hasFile('images')) {

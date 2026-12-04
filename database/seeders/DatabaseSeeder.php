@@ -50,24 +50,6 @@ class DatabaseSeeder extends Seeder
             ['key' => 'logo_header', 'label' => 'Logo Header', 'value' => 'images/brand/logo-header.png', 'type' => 'image', 'group' => 'branding', 'sort_order' => 1],
             ['key' => 'logo_footer', 'label' => 'Logo Footer', 'value' => 'images/brand/logo-footer.png', 'type' => 'image', 'group' => 'branding', 'sort_order' => 2],
             ['key' => 'findsmiley_image', 'label' => 'Ảnh chứng nhận FindSmiley', 'value' => 'images/brand/smiley-kontrol.png', 'type' => 'image', 'group' => 'branding', 'sort_order' => 3],
-
-            // Ticker
-            [
-                'key' => 'culinary_tags',
-                'label' => 'Dải món ăn nổi bật (Trang chủ)',
-                'value' => json_encode([
-                    'Chả giò',
-                    'Hoành thánh tôm thịt',
-                    'Gỏi cuốn',
-                    'Gỏi đu đủ',
-                    'Gà cà ri & Cơm dừa',
-                    '12-timers Phở',
-                    'Signaturcocktails',
-                ], JSON_UNESCAPED_UNICODE),
-                'type' => 'json',
-                'group' => 'ticker',
-                'sort_order' => 1,
-            ],
         ];
 
         foreach ($settings as $setting) {
@@ -107,7 +89,6 @@ class DatabaseSeeder extends Seeder
                     'info_right_text' => '+45 4114 2100 · Cocktails & Tapas',
                     'stamp_top' => 'Sàigòner',
                     'stamp_mid' => 'Xin Chào',
-                    'stamp_bottom' => 'København Ø',
                 ],
                 'sort_order' => 1,
             ],

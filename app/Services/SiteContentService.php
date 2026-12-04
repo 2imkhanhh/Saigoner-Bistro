@@ -17,16 +17,7 @@ class SiteContentService
     public static function settings(): array
     {
         return Cache::remember(self::CACHE_SETTINGS, 3600, function () {
-            $rows = SiteSetting::query()->pluck('value', 'key')->toArray();
-
-            if (isset($rows['culinary_tags']) && is_string($rows['culinary_tags'])) {
-                $decoded = json_decode($rows['culinary_tags'], true);
-                $rows['culinary_tags_array'] = is_array($decoded) ? $decoded : [];
-            } else {
-                $rows['culinary_tags_array'] = [];
-            }
-
-            return $rows;
+            return SiteSetting::query()->pluck('value', 'key')->toArray();
         });
     }
 

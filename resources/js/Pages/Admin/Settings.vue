@@ -9,23 +9,15 @@ const props = defineProps({
 });
 
 const initialValues = {};
-const initialTags = ref([]);
 
 props.settings.forEach((s) => {
-    if (s.key === 'culinary_tags') {
-        try {
-            initialTags.value = JSON.parse(s.value || '[]');
-        } catch {
-            initialTags.value = [];
-        }
-    } else if (s.type !== 'image') {
+    if (s.type !== 'image' && s.type !== 'json') {
         initialValues[s.key] = s.value ?? '';
     }
 });
 
 const form = useForm({
     values: initialValues,
-    culinary_tags: [...initialTags.value],
     images: {},
     hours: props.hours.map((h) => ({
         id: h.id,
@@ -36,7 +28,6 @@ const form = useForm({
 });
 
 const previews = ref({});
-const newTag = ref('');
 
 const generalSettings = computed(() => props.settings.filter((s) => s.group === 'general'));
 const linkSettings = computed(() => props.settings.filter((s) => s.group === 'links'));
@@ -47,17 +38,6 @@ const handleImageChange = (key, event) => {
     if (!file) return;
     form.images[key] = file;
     previews.value[key] = URL.createObjectURL(file);
-};
-
-const addTag = () => {
-    const val = newTag.value.trim();
-    if (!val) return;
-    form.culinary_tags.push(val);
-    newTag.value = '';
-};
-
-const removeTag = (idx) => {
-    form.culinary_tags.splice(idx, 1);
 };
 
 const submit = () => {
@@ -146,44 +126,6 @@ const submit = () => {
                             class="text-xs file:mr-2 file:rounded-full file:border-0 file:bg-[#3a312e] file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-[#b52025] cursor-pointer"
                         />
                     </div>
-                </div>
-            </section>
-
-            <!-- Culinary Ticker Tags -->
-            <section class="rounded-2xl bg-white border border-[#b88940]/40 p-6">
-                <h2 class="text-base font-bold text-[#3a312e] mb-1">Dải món nổi bật màu đỏ (Trang chủ)</h2>
-                <p class="text-xs text-[#62534d] mb-4">Nên giữ từ 5–7 mục ngắn để hiển thị đẹp trong 1 hàng trên màn hình lớn.</p>
-
-                <div class="flex flex-wrap gap-2 mb-4">
-                    <div
-                        v-for="(tag, idx) in form.culinary_tags"
-                        :key="idx"
-                        class="inline-flex items-center gap-2 rounded-full bg-[#b52025] text-[#ffebcc] px-3.5 py-1.5 text-xs font-semibold"
-                    >
-                        <input
-                            v-model="form.culinary_tags[idx]"
-                            type="text"
-                            class="bg-transparent border-0 text-[#ffebcc] focus:outline-none w-36"
-                        />
-                        <button type="button" @click="removeTag(idx)" class="text-white/80 hover:text-white cursor-pointer">✕</button>
-                    </div>
-                </div>
-
-                <div class="flex gap-2 max-w-sm">
-                    <input
-                        v-model="newTag"
-                        type="text"
-                        placeholder="Thêm tên món / danh mục..."
-                        @keydown.enter.prevent="addTag"
-                        class="flex-1 rounded-xl border border-[#b88940]/50 px-3.5 py-2 text-sm focus:outline-none focus:border-[#b52025]"
-                    />
-                    <button
-                        type="button"
-                        @click="addTag"
-                        class="rounded-xl bg-[#3a312e] hover:bg-[#b52025] text-white text-sm font-semibold px-4 py-2 transition cursor-pointer"
-                    >
-                        + Thêm
-                    </button>
                 </div>
             </section>
 

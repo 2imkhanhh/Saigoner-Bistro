@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
                 $settings = SiteContentService::settings();
                 $hours = SiteContentService::openingHours();
             } catch (Throwable) {
-                $settings = ['culinary_tags_array' => []];
+                $settings = [];
                 $hours = collect();
             }
 
