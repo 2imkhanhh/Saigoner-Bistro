@@ -23,7 +23,6 @@
     }
 
     $aboutParagraphs = $about?->body ? preg_split('/\R{2,}/', trim($about->body)) : [];
-    $culinaryTags = $siteSettings['culinary_tags_array'] ?? [];
 @endphp
 
 @section('content')
@@ -81,9 +80,7 @@
                             <span class="text-uppercase fw-bold"
                                 style="font-size: 0.62rem; letter-spacing: 0.14em;">{{ $hero?->extra_data['stamp_top'] ?? 'Sàigòner' }}</span>
                             <span
-                                class="font-display fs-5 lh-1 my-1">{{ $hero?->extra_data['stamp_mid'] ?? 'Xin Chào' }}</span>
-                            <span class="text-uppercase"
-                                style="font-size: 0.58rem; letter-spacing: 0.1em; opacity: 0.9;">{{ $hero?->extra_data['stamp_bottom'] ?? 'København Ø' }}</span>
+                                class="font-display fs-5 lh-1 mt-1">{{ $hero?->extra_data['stamp_mid'] ?? 'Xin Chào' }}</span>
                         </div>
 
                         <div class="sb-hero-arch">
@@ -97,24 +94,6 @@
             </div>
         </div>
     </section>
-
-    <!-- Heritage Saigon Culinary Strip -->
-    @if (count($culinaryTags) > 0)
-        <div class="sb-ticker">
-            <div class="container">
-                <div class="sb-ticker-track">
-                    @foreach ($culinaryTags as $tag)
-                        <span class="sb-ticker-item">
-                            {{ $tag }}
-                            @if (!$loop->last)
-                                <span class="sb-ticker-diamond" aria-hidden="true">◆</span>
-                            @endif
-                        </span>
-                    @endforeach
-                </div>
-            </div>
-        </div>
-    @endif
 
     <!-- 2. Heritage Story + Staggered Saigon Gallery -->
     <section class="sb-section sb-section-soft">
