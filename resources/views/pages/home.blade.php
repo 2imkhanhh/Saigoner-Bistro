@@ -2,6 +2,10 @@
 
 @section('title', ($siteSettings['site_name'] ?? 'Saigoner Bistro') . ' - Vietnamesisk Restaurant i København Ø')
 
+@push('styles')
+    <link href="{{ asset('css/home.css') }}" rel="stylesheet">
+@endpush
+
 @php
     $hero = $sections['hero'] ?? null;
     $about = $sections['about'] ?? null;
@@ -31,10 +35,13 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-up">
+                    @if ($hero?->eyebrow)
+                        <span class="sb-eyebrow mb-3">{{ $hero->eyebrow }}</span>
+                    @endif
                     <h1 class="sb-hero-title mb-4">{!! $escapedTitle !!}</h1>
 
                     @if ($hero?->subtitle)
-                        <p class="lead mb-4" style="color: var(--sb-ink-muted); max-width: 520px;">
+                        <p class="lead sb-hero-subtitle mb-4">
                             {{ $hero->subtitle }}
                         </p>
                     @endif
@@ -53,13 +60,6 @@
 
                 <div class="col-lg-6 reveal-up">
                     <div class="sb-hero-collage">
-                        <div class="sb-heritage-stamp">
-                            <span class="text-uppercase fw-semibold"
-                                style="font-size: 0.6rem; letter-spacing: 0.16em; opacity: 0.92;">{{ $hero?->extra_data['stamp_top'] ?? 'Sàigòner' }}</span>
-                            <span
-                                class="font-display fst-italic lh-1 mt-1" style="font-size: 1.38rem; font-weight: 600;">{{ $hero?->extra_data['stamp_mid'] ?? 'Xin Chào' }}</span>
-                        </div>
-
                         <div class="sb-hero-arch">
                             <div class="sb-hero-arch-inner">
                                 <img src="{{ asset($hero?->image_path ?? 'images/gallery/hero-dish.jpg') }}"
@@ -73,16 +73,11 @@
     </section>
 
     <!-- 2. Heritage Story + Staggered Saigon Gallery -->
-    <section class="sb-section sb-section-soft border-top" style="border-color: var(--sb-gold-soft) !important;">
+    <section class="sb-section sb-section-soft">
         <div class="container">
             <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-5 reveal-up">
                     <div class="sb-menu-frame">
-                        <span class="sb-corner sb-corner--tl"></span>
-                        <span class="sb-corner sb-corner--tr"></span>
-                        <span class="sb-corner sb-corner--bl"></span>
-                        <span class="sb-corner sb-corner--br"></span>
-
                         @if ($about?->eyebrow)
                             <span class="sb-eyebrow mb-3">{{ $about->eyebrow }}</span>
                         @endif
@@ -90,20 +85,18 @@
                         <div class="sb-divider mb-4"></div>
 
                         @if ($about?->subtitle)
-                            <p class="fw-semibold mb-3 sb-text-crimson" style="font-size: 0.96rem;">{{ $about->subtitle }}</p>
+                            <p class="sb-about-subtitle mb-3">{{ $about->subtitle }}</p>
                         @endif
 
                         @foreach ($aboutParagraphs as $paragraph)
-                            <p class="{{ $loop->first ? 'sb-dropcap' : '' }}" style="color: var(--sb-ink-muted); font-size: 0.95rem;">
-                                {{ $paragraph }}</p>
+                            <p class="sb-about-paragraph {{ $loop->first ? 'sb-dropcap' : '' }}">
+                                {{ $paragraph }}
+                            </p>
                         @endforeach
 
-                        <div class="pt-3 mt-4 border-top d-flex align-items-center justify-content-between"
-                            style="border-color: var(--sb-gold-soft) !important;">
-                            <span
-                                class="font-display fst-italic sb-text-crimson" style="font-size: 1.38rem; font-weight: 600;">{{ $about?->extra_data['signature'] ?? 'Velbekomme – Xin chào' }}</span>
-                            <span class="text-uppercase fw-semibold"
-                                style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--sb-gold);">{{ $about?->extra_data['location_tag'] ?? 'København Ø' }}</span>
+                        <div class="pt-3 mt-4 sb-hairline-top d-flex align-items-center justify-content-between">
+                            <span class="sb-about-signature">{{ $about?->extra_data['signature'] ?? 'Velbekomme – Xin chào' }}</span>
+                            <span class="sb-about-location">{{ $about?->extra_data['location_tag'] ?? 'København Ø' }}</span>
                         </div>
                     </div>
                 </div>
@@ -112,7 +105,7 @@
                     <div class="row g-3">
                         @foreach ($aboutGallery as $photo)
                             <div class="col-6 col-md-4">
-                                <div class="sb-photo-tile" style="aspect-ratio: 4/4.6;"
+                                <div class="sb-photo-tile sb-tile-about"
                                     data-lightbox-src="{{ asset($photo->image_path) }}"
                                     data-lightbox-caption="{{ $photo->caption ?? 'Saigoner Bistro' }}">
                                     <img src="{{ asset($photo->image_path) }}"
@@ -131,14 +124,13 @@
     </section>
 
     <!-- 3. Signature Tasting Menu Highlight -->
-    <section class="sb-section sb-pattern-tile border-top border-bottom"
-        style="border-color: var(--sb-gold-soft) !important;">
+    <section class="sb-section sb-pattern-tile">
         <div class="container">
             <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-5 reveal-up">
                     @if ($kitchenGallery->isNotEmpty())
                         @php($firstKitchen = $kitchenGallery->first())
-                        <div class="sb-photo-tile" style="aspect-ratio: 16/11;"
+                        <div class="sb-photo-tile sb-tile-kitchen-main"
                             data-lightbox-src="{{ asset($firstKitchen->image_path) }}"
                             data-lightbox-caption="{{ $firstKitchen->caption ?? 'Saigoner Bistro' }}">
                             <img src="{{ asset($firstKitchen->image_path) }}"
@@ -154,7 +146,7 @@
                             <div class="row g-3 mt-1">
                                 @foreach ($kitchenGallery->slice(1) as $item)
                                     <div class="col-6">
-                                        <div class="sb-photo-tile" style="aspect-ratio: 4/3.4;"
+                                        <div class="sb-photo-tile sb-tile-kitchen-sub"
                                             data-lightbox-src="{{ asset($item->image_path) }}"
                                             data-lightbox-caption="{{ $item->caption ?? 'Saigoner Bistro' }}">
                                             <img src="{{ asset($item->image_path) }}"
@@ -169,17 +161,12 @@
 
                 <div class="col-lg-7 reveal-up">
                     <div class="sb-menu-frame">
-                        <span class="sb-corner sb-corner--tl"></span>
-                        <span class="sb-corner sb-corner--tr"></span>
-                        <span class="sb-corner sb-corner--bl"></span>
-                        <span class="sb-corner sb-corner--br"></span>
-
                         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             @if ($kitchen?->eyebrow)
                                 <span class="sb-eyebrow">{{ $kitchen->eyebrow }}</span>
                             @endif
                             @if ($kitchen?->subtitle)
-                                <span class="font-display fw-semibold sb-text-crimson" style="font-size: 1.25rem;">{{ $kitchen->subtitle }}</span>
+                                <span class="sb-kitchen-subtitle">{{ $kitchen->subtitle }}</span>
                             @endif
                         </div>
                         <h2 class="h2 mb-3">{{ $kitchen?->title }}</h2>
@@ -191,12 +178,13 @@
                                         <div class="sb-dish-title">
                                             {{ $dish->name }}
                                             @if ($dish->price_text)
-                                                <span class="sb-text-crimson ms-2" style="font-size: 1.05rem;">{{ $dish->price_text }}</span>
+                                                <span class="sb-dish-price">{{ $dish->price_text }}</span>
                                             @endif
                                         </div>
                                         @if ($dish->description)
-                                            <div class="small" style="color: var(--sb-ink-muted); line-height: 1.6;">
-                                                {{ $dish->description }}</div>
+                                            <div class="sb-dish-desc">
+                                                {{ $dish->description }}
+                                            </div>
                                         @endif
                                     </div>
                                     <span class="sb-dish-tag">{{ $dish->category_tag }}</span>
@@ -224,14 +212,11 @@
             <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-7 reveal-up">
                     @if ($spirit?->eyebrow)
-                        <span class="sb-eyebrow mb-3"
-                            style="background-color: rgba(181,32,37,0.28); border-color: rgba(184,137,64,0.45); color: #ffdda6;">
-                            {{ $spirit->eyebrow }}
-                        </span>
+                        <span class="sb-eyebrow sb-eyebrow--light mb-3">{{ $spirit->eyebrow }}</span>
                     @endif
                     <h2 class="sb-section-title mb-3">{{ $spirit?->title }}</h2>
                     @if ($spirit?->subtitle)
-                        <p class="mb-4" style="color: rgba(255, 235, 204, 0.8); max-width: 600px;">{{ $spirit->subtitle }}</p>
+                        <p class="sb-text-dark-body sb-measure-md mb-4">{{ $spirit->subtitle }}</p>
                     @endif
 
                     <div class="row g-3">
@@ -242,9 +227,8 @@
                                         <span class="sb-trait-num">{{ $trait->number_label }}</span>
                                         <span class="sb-trait-line" aria-hidden="true"></span>
                                     </div>
-                                    <h6 class="mb-1 fw-semibold" style="color: var(--sb-bg); font-size: 0.96rem;">{{ $trait->title }}</h6>
-                                    <p class="small mb-0" style="color: rgba(255, 235, 204, 0.74); line-height: 1.62;">
-                                        {{ $trait->description }}</p>
+                                    <h6 class="sb-trait-title mb-1">{{ $trait->title }}</h6>
+                                    <p class="sb-trait-desc mb-0">{{ $trait->description }}</p>
                                 </div>
                             </div>
                         @endforeach
@@ -252,18 +236,15 @@
                 </div>
 
                 <div class="col-lg-5 reveal-up">
-                    <div class="p-2 rounded-4 border"
-                        style="border-color: var(--sb-gold) !important; background: rgba(255,235,204,0.04);">
-                        <div class="rounded-3 overflow-hidden" style="background: rgba(255,235,204,0.06);">
-                            <img src="{{ asset($spirit?->image_path ?? 'images/gallery/chef-son-pham.jpg') }}"
-                                alt="Køkkenchef" class="w-100" style="aspect-ratio: 4/4.3; object-fit: cover;">
-                            <div class="p-4">
-                                <blockquote class="sb-chef-quote mb-3">
-                                    {{ $spirit?->body }}
-                                </blockquote>
-                                <div class="small fw-semibold" style="color: var(--sb-gold); letter-spacing: 0.04em;">
-                                    {{ $spirit?->extra_data['chef_attribution'] ?? '' }}
-                                </div>
+                    <div class="sb-chef-card">
+                        <img src="{{ asset($spirit?->image_path ?? 'images/gallery/chef-son-pham.jpg') }}"
+                            alt="Køkkenchef" class="sb-chef-img">
+                        <div class="p-4">
+                            <blockquote class="sb-chef-quote mb-3">
+                                {{ $spirit?->body }}
+                            </blockquote>
+                            <div class="sb-chef-attribution">
+                                {{ $spirit?->extra_data['chef_attribution'] ?? '' }}
                             </div>
                         </div>
                     </div>
@@ -272,116 +253,104 @@
         </div>
     </section>
 
-    <!-- 5. Guest Reviews Carousel -->
+    <!-- 5. Guest Reviews — Center-Focused 3-Card Carousel -->
     @if ($reviews->isNotEmpty())
-        <section class="sb-section sb-section-alt">
+        <section class="sb-section sb-section-soft sb-reviews-section">
             <div class="container">
-                <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 600px;">
+                <div class="text-center mx-auto mb-4 sb-section-header reveal-up">
                     @if ($reviewsHeader?->eyebrow)
-                        <span class="sb-eyebrow mb-3">{{ $reviewsHeader->eyebrow }}</span>
+                        <span class="sb-eyebrow sb-eyebrow--center mb-2">{{ $reviewsHeader->eyebrow }}</span>
                     @endif
-                    <h2 class="sb-section-title mb-2">{{ $reviewsHeader?->title ?? 'Hvad vores gæster siger' }}</h2>
-                    @if ($reviewsHeader?->subtitle)
-                        <p class="mb-0" style="color: var(--sb-ink-muted);">{{ $reviewsHeader->subtitle }}</p>
-                    @endif
+                    <h2 class="sb-section-title mb-0">{{ $reviewsHeader?->title ?? 'Hvad vores gæster siger' }}</h2>
                 </div>
 
-                <div class="row justify-content-center">
-                    <div class="col-lg-9 reveal-up">
-                        <div id="sbReviewsCarousel" class="carousel slide" data-bs-ride="false">
-                            <div class="carousel-inner">
-                                @foreach ($reviews as $index => $review)
-                                    <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
-                                        <div class="sb-quote-card p-4 p-md-5">
-                                            <div
-                                                class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
-                                                <div class="d-flex align-items-center gap-3">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-semibold flex-shrink-0 font-display"
-                                                        style="width: 48px; height: 48px; background-color: var(--sb-primary); color: #fff; font-size: 1.35rem;">
-                                                        {{ mb_strtoupper(mb_substr($review->author_name, 0, 1)) }}
-                                                    </div>
-                                                    <div>
-                                                        <h5 class="mb-0 font-serif" style="font-size: 1.3rem;">{{ $review->author_name }}</h5>
-                                                        <div class="small" style="color: var(--sb-ink-muted);">
-                                                            {{ $review->review_date }}</div>
-                                                    </div>
-                                                </div>
-                                                <div class="fs-6 text-nowrap sb-text-crimson"
-                                                    aria-label="{{ $review->rating }} ud af 5 stjerner">
-                                                    @for ($s = 1; $s <= 5; $s++)
-                                                        <i
-                                                            class="bi {{ $s <= $review->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
-                                                    @endfor
-                                                </div>
+                <div class="sb-reviews-carousel reveal-up" id="sbReviewsSlider">
+                    @if ($reviews->count() > 1)
+                        <button class="sb-slider-arrow sb-slider-arrow--prev" type="button" id="sbReviewsPrev"
+                            aria-label="Forrige anmeldelse">
+                            <i class="bi bi-chevron-left"></i>
+                        </button>
+                    @endif
+
+                    <div class="sb-reviews-viewport" id="sbReviewsViewport">
+                        <div class="sb-reviews-stage" id="sbReviewsTrack">
+                            @foreach ($reviews as $index => $review)
+                                <article class="sb-review-slide {{ $index === 0 ? 'is-active' : '' }}"
+                                    data-review-index="{{ $index }}">
+                                    <div class="sb-review-card">
+                                        <div>
+                                            <div class="sb-review-stars mb-4"
+                                                aria-label="{{ $review->rating }} ud af 5 stjerner">
+                                                @for ($s = 1; $s <= 5; $s++)
+                                                    <i class="bi {{ $s <= $review->rating ? 'bi-star-fill' : 'bi-star' }}"></i>
+                                                @endfor
                                             </div>
-                                            <p class="sb-quote-text mb-0">
+
+                                            <p class="sb-review-quote mb-0">
                                                 {{ $review->quote }}
                                             </p>
                                         </div>
+
+                                        <div class="sb-review-card-footer">
+                                            <div class="sb-review-avatar">
+                                                {{ mb_strtoupper(mb_substr($review->author_name, 0, 1)) }}
+                                            </div>
+                                            <div>
+                                                <div class="sb-review-author">{{ $review->author_name }}</div>
+                                                <div class="sb-review-date">{{ $review->review_date }}</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                @endforeach
-                            </div>
-
-                            <div class="d-flex align-items-center justify-content-between mt-4 px-1">
-                                @php($dotCount = min($reviews->count(), 4))
-                                <div class="sb-carousel-dots d-flex align-items-center gap-2"
-                                    data-total-slides="{{ $reviews->count() }}">
-                                    @for ($i = 0; $i < $dotCount; $i++)
-                                        <button type="button" data-dot-index="{{ $i }}"
-                                            data-target-slide="{{ $i }}"
-                                            class="{{ $i === 0 ? 'active' : '' }}"
-                                            aria-current="{{ $i === 0 ? 'true' : 'false' }}"
-                                            aria-label="Anmeldelse {{ $i + 1 }}"></button>
-                                    @endfor
-                                </div>
-
-                                <div class="d-flex align-items-center gap-2">
-                                    <button class="sb-carousel-arrow" type="button" data-bs-target="#sbReviewsCarousel"
-                                        data-bs-slide="prev" aria-label="Forrige anmeldelse">
-                                        <i class="bi bi-arrow-left"></i>
-                                    </button>
-                                    <button class="sb-carousel-arrow" type="button" data-bs-target="#sbReviewsCarousel"
-                                        data-bs-slide="next" aria-label="Næste anmeldelse">
-                                        <i class="bi bi-arrow-right"></i>
-                                    </button>
-                                </div>
-                            </div>
+                                </article>
+                            @endforeach
                         </div>
                     </div>
+
+                    @if ($reviews->count() > 1)
+                        <button class="sb-slider-arrow sb-slider-arrow--next" type="button" id="sbReviewsNext"
+                            aria-label="Næste anmeldelse">
+                            <i class="bi bi-chevron-right"></i>
+                        </button>
+                    @endif
                 </div>
+
+                @if ($reviews->count() > 1)
+                    <div class="sb-slider-dots" id="sbReviewsDots">
+                        @foreach ($reviews as $index => $review)
+                            <button type="button" data-slide-to="{{ $index }}"
+                                class="{{ $index === 0 ? 'active' : '' }}"
+                                aria-current="{{ $index === 0 ? 'true' : 'false' }}"
+                                aria-label="Anmeldelse {{ $index + 1 }}"></button>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </section>
     @endif
 
-    <!-- 6. Framed Indochine CTA -->
-    <section class="sb-section sb-pattern-tile">
-        <div class="container">
-            <div class="sb-menu-frame text-center reveal-up">
-                <span class="sb-corner sb-corner--tl"></span>
-                <span class="sb-corner sb-corner--tr"></span>
-                <span class="sb-corner sb-corner--bl"></span>
-                <span class="sb-corner sb-corner--br"></span>
-
-                <div class="mx-auto py-3" style="max-width: 700px;">
-                    @if ($cta?->eyebrow)
-                        <span class="sb-eyebrow mb-3">{{ $cta->eyebrow }}</span>
-                    @endif
-                    <div class="sb-ornament-divider justify-content-center mb-3">
-                        <span class="text-uppercase fw-semibold"
-                            style="font-size: 0.72rem; letter-spacing: 0.16em;">{{ $cta?->extra_data['brand_label'] ?? 'Sàigòner Bistro' }}</span>
-                    </div>
-                    <h2 class="sb-cta-title mb-3">{{ $cta?->title }}</h2>
-                    @if ($cta?->subtitle)
-                        <p class="mb-4 mx-auto" style="color: var(--sb-ink-muted); max-width: 600px;">{{ $cta->subtitle }}</p>
-                    @endif
-                    <div class="d-flex flex-wrap justify-content-center gap-3 pt-1">
-                        <a href="{{ route('menu') }}" class="btn btn-sb-outline">Se menukort</a>
-                        <a href="{{ $siteSettings['booking_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-sb-coral">
-                            <i class="bi bi-calendar2-check me-1"></i> Book bord
-                        </a>
-                        <a href="{{ route('contact') }}" class="btn btn-sb-primary">Kontakt os</a>
-                    </div>
+    <!-- 6. Atmospheric Bistro Reservation Banner -->
+    <section class="sb-cta-banner">
+        <img src="{{ asset($cta?->image_path ?? 'images/gallery/bistro-wide.jpg') }}"
+            alt="{{ $siteSettings['site_name'] ?? 'Saigoner Bistro' }}"
+            class="sb-cta-banner-bg" loading="lazy">
+        <div class="sb-cta-banner-overlay" aria-hidden="true"></div>
+        <div class="container sb-cta-banner-content text-center">
+            <div class="mx-auto sb-cta-banner-inner reveal-up">
+                @if ($cta?->eyebrow)
+                    <span class="sb-eyebrow sb-eyebrow--center sb-eyebrow--light mb-3">{{ $cta->eyebrow }}</span>
+                @endif
+                <h2 class="sb-cta-banner-title mb-3">{{ $cta?->title }}</h2>
+                @if ($cta?->subtitle)
+                    <p class="sb-cta-banner-subtitle mx-auto mb-4">{{ $cta->subtitle }}</p>
+                @endif
+                <div class="d-flex flex-wrap justify-content-center gap-3 pt-1">
+                    <a href="{{ $siteSettings['booking_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"
+                        class="btn btn-sb-coral btn-lg">
+                        <i class="bi bi-calendar2-check me-2"></i>Book bord
+                    </a>
+                    <a href="{{ route('menu') }}" class="btn btn-sb-outline-light btn-lg">
+                        Se menukort <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
                 </div>
             </div>
         </div>

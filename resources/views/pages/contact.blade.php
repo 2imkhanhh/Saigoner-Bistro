@@ -2,6 +2,10 @@
 
 @section('title', 'Kontakt - ' . ($siteSettings['site_name'] ?? 'Saigoner Bistro'))
 
+@push('styles')
+    <link href="{{ asset('css/contact.css') }}" rel="stylesheet">
+@endpush
+
 @php
     $hero = $sections['hero'] ?? null;
     $portrait = $sections['portrait'] ?? null;
@@ -16,21 +20,11 @@
             alt="{{ $hero?->title ?? 'Saigoner Bistro' }}" class="sb-page-hero-bg">
         <div class="sb-page-hero-overlay"></div>
         <div class="container sb-page-hero-content text-center">
-            <div class="mx-auto reveal-up" style="max-width: 720px;">
-                @if ($hero?->eyebrow)
-                    <span class="sb-eyebrow mb-3"
-                        style="background-color: rgba(181,32,37,0.32); border-color: rgba(184,137,64,0.45); color: #ffdda6;">
-                        {{ $hero->eyebrow }}
-                    </span>
-                @endif
+            <div class="mx-auto sb-contact-hero-inner reveal-up">
                 <h1 class="mb-3">{{ $hero?->title }}</h1>
                 @if ($hero?->subtitle)
-                    <p class="lead mb-4" style="color: rgba(255, 235, 204, 0.9);">{{ $hero->subtitle }}</p>
+                    <p class="lead sb-page-hero-subtitle mx-auto mb-0">{{ $hero->subtitle }}</p>
                 @endif
-                <a href="{{ $siteSettings['booking_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-sb-coral btn-lg px-5">
-                    <i class="bi bi-calendar2-check me-2"></i>{{ $hero?->cta_text ?? 'Book bord' }}
-                </a>
             </div>
         </div>
     </section>
@@ -42,15 +36,15 @@
                 <div class="col-lg-4 reveal-up">
                     <div class="sb-card p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <span class="sb-eyebrow mb-3">Find os her</span>
                             <h3 class="mb-3">Kontaktinformation</h3>
                             <ul class="list-unstyled d-grid gap-3 mb-4">
                                 <li class="d-flex gap-3 align-items-start">
                                     <i class="bi bi-geo-alt-fill fs-5 sb-text-crimson"></i>
                                     <div>
                                         <div class="fw-semibold">{{ $siteSettings['address_street'] ?? '' }}</div>
-                                        <div class="small" style="color: var(--sb-ink-muted);">
-                                            {{ $siteSettings['address_city'] ?? '' }}</div>
+                                        <div class="small sb-text-muted">
+                                            {{ $siteSettings['address_city'] ?? '' }}
+                                        </div>
                                     </div>
                                 </li>
                                 <li class="d-flex gap-3 align-items-center">
@@ -74,7 +68,7 @@
                 </div>
 
                 <div class="col-lg-4 reveal-up">
-                    <div class="sb-photo-tile h-100" style="min-height: 320px;"
+                    <div class="sb-photo-tile sb-contact-portrait h-100"
                         data-lightbox-src="{{ asset($portrait?->image_path ?? 'images/gallery/bao-portrait-1.jpg') }}"
                         data-lightbox-caption="{{ $portrait?->subtitle ?? 'Saigoner Bistro' }}">
                         <img src="{{ asset($portrait?->image_path ?? 'images/gallery/bao-portrait-1.jpg') }}"
@@ -89,7 +83,6 @@
                 <div class="col-lg-4 reveal-up">
                     <div class="sb-card p-4 h-100 d-flex flex-column justify-content-between">
                         <div>
-                            <span class="sb-eyebrow mb-3">Åbningstider</span>
                             <h3 class="mb-3">Hvornår vi har åbent</h3>
                             <ul class="list-unstyled sb-hours-list mb-3">
                                 @foreach ($openingHours as $hour)
@@ -102,8 +95,7 @@
                             </ul>
                         </div>
                         @if (!empty($siteSettings['kitchen_note']))
-                            <div class="p-3 rounded-3 small"
-                                style="background-color: var(--sb-tertiary); border: 1px solid var(--sb-gold-soft);">
+                            <div class="sb-kitchen-note">
                                 <i class="bi bi-clock me-1 sb-text-crimson"></i>
                                 {{ $siteSettings['kitchen_note'] }}
                             </div>
@@ -116,21 +108,15 @@
 
     <!-- Editorial Feature Article -->
     @if ($article)
-        <section class="sb-section sb-section-soft border-top" style="border-color: var(--sb-gold-soft) !important;">
+        <section class="sb-section sb-section-soft">
             <div class="container">
-                <div class="mb-5 reveal-up">
-                    @if ($article->eyebrow)
-                        <span class="sb-eyebrow mb-2">{{ $article->eyebrow }}</span>
-                    @endif
-                    <h2 class="sb-section-title mb-1">{{ $article->title }}</h2>
-                    @if ($article->subtitle)
-                        <p class="small mb-0" style="color: var(--sb-ink-muted);">{{ $article->subtitle }}</p>
-                    @endif
+                <div class="mb-4 reveal-up">
+                    <h2 class="sb-section-title mb-0">{{ $article->title }}</h2>
                 </div>
 
                 <div class="row g-4 g-xl-5 align-items-start">
                     <div class="col-lg-5 reveal-up">
-                        <div class="sb-photo-tile mb-4" style="aspect-ratio: 4/5;"
+                        <div class="sb-photo-tile sb-article-photo mb-4"
                             data-lightbox-src="{{ asset($article->image_path ?? 'images/gallery/bao-portrait-2.jpg') }}"
                             data-lightbox-caption="{{ $article->extra_data['image_caption'] ?? 'Saigoner Bistro' }}">
                             <img src="{{ asset($article->image_path ?? 'images/gallery/bao-portrait-2.jpg') }}"
@@ -148,26 +134,21 @@
 
                     <div class="col-lg-7 reveal-up">
                         <div class="sb-menu-frame">
-                            <span class="sb-corner sb-corner--tl"></span>
-                            <span class="sb-corner sb-corner--tr"></span>
-                            <span class="sb-corner sb-corner--bl"></span>
-                            <span class="sb-corner sb-corner--br"></span>
-
                             @foreach ($articleParagraphs as $paragraph)
                                 <p class="{{ $loop->first ? 'sb-dropcap' : ($loop->last ? 'mb-4' : '') }}">
-                                    {{ $paragraph }}</p>
+                                    {{ $paragraph }}
+                                </p>
                             @endforeach
 
-                            <div class="pt-4 border-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3"
-                                style="border-color: var(--sb-gold-soft) !important;">
-                                <div class="small" style="color: var(--sb-ink-muted);">
+                            <div
+                                class="pt-4 sb-hairline-top d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+                                <div class="small sb-text-muted">
                                     {{ $article->extra_data['smiley_label'] ?? 'Se vores officielle kontrolrapport hos Fødevarestyrelsen:' }}
                                 </div>
                                 <a href="{{ $siteSettings['findsmiley_url'] ?? '#' }}" target="_blank"
                                     rel="noopener noreferrer" title="FindSmiley Kontrolrapport">
                                     <img src="{{ asset($siteSettings['findsmiley_image'] ?? 'images/brand/smiley-kontrol.png') }}"
-                                        alt="Fødevarestyrelsen Kontrolrapport"
-                                        style="height: 82px; width: auto; border-radius: 0.5rem;">
+                                        alt="Fødevarestyrelsen Kontrolrapport" class="sb-smiley-img">
                                 </a>
                             </div>
                         </div>

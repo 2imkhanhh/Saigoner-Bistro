@@ -56,12 +56,9 @@ const saveSection = (section) => {
 const extraLabels = {
     highlight_word: 'Từ được tô đỏ nghiêng trong tiêu đề',
     secondary_cta_text: 'Chữ nút phụ',
-    stamp_top: 'Con dấu — Dòng trên',
-    stamp_mid: 'Con dấu — Dòng giữa',
     signature: 'Chữ ký cuối bài',
     location_tag: 'Nhãn địa điểm bên phải',
     chef_attribution: 'Tên tác giả trích dẫn',
-    brand_label: 'Nhãn thương hiệu trên khung CTA',
     image_caption: 'Chú thích ảnh bài viết',
     lead_caption: 'Đoạn mô tả dưới ảnh bài viết',
     smiley_label: 'Chữ cạnh biểu tượng FindSmiley',
@@ -114,7 +111,7 @@ const extraLabels = {
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div v-if="(section.eyebrow !== null || section.section_key === 'hero') && !(section.page_slug === 'home' && section.section_key === 'hero')">
+                    <div v-if="section.eyebrow !== null">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-[#62534d] mb-1">Nhãn nhỏ (Eyebrow)</label>
                         <input
                             v-model="forms[section.id].eyebrow"

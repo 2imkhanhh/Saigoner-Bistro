@@ -35,7 +35,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'email', 'label' => 'Email liên hệ', 'value' => 'contact@saigonerbistro.dk', 'type' => 'text', 'group' => 'general', 'sort_order' => 5],
             ['key' => 'kitchen_note', 'label' => 'Ghi chú giờ đóng bếp', 'value' => 'Køkkenet lukker kl. 21:00 (søndag kl. 15:00).', 'type' => 'text', 'group' => 'general', 'sort_order' => 6],
             ['key' => 'footer_tagline', 'label' => 'Mô tả ngắn ở Footer', 'value' => 'Autentiske vietnamesiske tapasretter, hovedretter og signaturcocktails ved Kartoffelrækkerne i København Ø.', 'type' => 'textarea', 'group' => 'general', 'sort_order' => 7],
-            ['key' => 'footer_copyright', 'label' => 'Dòng bản quyền Footer', 'value' => 'Sàigòner Bistro — Velbekomme & Xin chào', 'type' => 'text', 'group' => 'general', 'sort_order' => 8],
+            ['key' => 'footer_copyright', 'label' => 'Dòng bản quyền Footer', 'value' => 'Sàigòner Bistro', 'type' => 'text', 'group' => 'general', 'sort_order' => 8],
 
             // Links
             ['key' => 'booking_url', 'label' => 'Link đặt bàn chính (Book bord)', 'value' => 'https://live.tebi.co/ecom/reservations/662376_9d857a9c17abefe701308232e953c8c048909cb44379c7cc7f8ed5cdf0fb355d', 'type' => 'url', 'group' => 'links', 'sort_order' => 1],
@@ -85,8 +85,6 @@ class DatabaseSeeder extends Seeder
                 'extra_data' => [
                     'highlight_word' => 'Saigons',
                     'secondary_cta_text' => 'Se menukort',
-                    'stamp_top' => 'Sàigòner',
-                    'stamp_mid' => 'Xin Chào',
                 ],
                 'sort_order' => 1,
             ],
@@ -137,7 +135,6 @@ class DatabaseSeeder extends Seeder
                 'section_name' => 'Trang chủ — Tiêu đề khu vực đánh giá',
                 'eyebrow' => 'Gæsteanmeldelser',
                 'title' => 'Hvad vores gæster siger',
-                'subtitle' => 'Smagsoplevelser, nærvær og hygge delt af vores gæster i København Ø.',
                 'sort_order' => 5,
             ],
             [
@@ -145,11 +142,8 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'cta',
                 'section_name' => 'Trang chủ — Khối kêu gọi đặt bàn cuối trang',
                 'eyebrow' => 'Velkommen til bords',
-                'title' => 'Reserver et bord til en uformel og hjertevarm aften med vores lækre tapas anretninger og velsmagende hovedretter.',
-                'subtitle' => 'Vi tager dig med på en uovertruffen smagfuld rejse til Saigons hjemmekøkkener og supplerer med et mix af cocktails med egne opskrifter, dejlige vine og ikke mindst et udvalg af øl.',
-                'extra_data' => [
-                    'brand_label' => 'Sàigòner Bistro',
-                ],
+                'title' => 'Reserver dit bord til en uformel og hjertevarm aften',
+                'subtitle' => 'Nyd vietnamesiske tapas, smagfulde hovedretter og hjemmelavede cocktails i hjertet af København Ø.',
                 'sort_order' => 6,
             ],
             // Menu page
@@ -157,14 +151,9 @@ class DatabaseSeeder extends Seeder
                 'page_slug' => 'menu',
                 'section_key' => 'hero',
                 'section_name' => 'Menu — Cover đầu trang',
-                'eyebrow' => 'Tapas · Hovedretter · Cocktails',
                 'title' => 'Saigoner Bistro Menu',
                 'subtitle' => 'Udforsk vores lækre menukort hvor du kan sammensætte små retter fra Tapas collection og tilføje små hovedretter til dine 3, 5 eller 7 tapasretter.',
                 'image_path' => 'images/gallery/bistro-cover.jpg',
-                'cta_text' => 'Book Bord',
-                'extra_data' => [
-                    'secondary_cta_text' => 'Bestil Take Away',
-                ],
                 'sort_order' => 7,
             ],
             [
@@ -172,18 +161,13 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'showcase_header',
                 'section_name' => 'Menu — Tiêu đề danh sách ảnh thực đơn',
                 'eyebrow' => 'Menukort',
-                'title' => 'Klik på siderne for at zoome ind',
-                'subtitle' => 'Brug piletasterne i fuldskærmsvisningen for at bladre mellem siderne.',
-                'cta_text' => 'Book Bord nu',
                 'sort_order' => 8,
             ],
             [
                 'page_slug' => 'menu',
                 'section_key' => 'gallery_header',
                 'section_name' => 'Menu — Tiêu đề thư viện ảnh món ăn',
-                'eyebrow' => 'Fra køkkenet',
                 'title' => 'Et indblik i vores retter & stemning',
-                'subtitle' => 'Friske krydderurter, håndrullede klassikere og signaturcocktails skabt til at deles.',
                 'sort_order' => 9,
             ],
             // Take Away page
@@ -191,11 +175,8 @@ class DatabaseSeeder extends Seeder
                 'page_slug' => 'takeaway',
                 'section_key' => 'hero',
                 'section_name' => 'Take Away — Cover đầu trang',
-                'eyebrow' => 'Bestil · Afhent · Enjoy',
                 'title' => 'Velkommen til vores Take Away',
-                'subtitle' => 'Nyd Saigons autentiske smage hjemme i stuen. Bestil nemt online og afhent frisklavet mad direkte fra vores køkken på Øster Farimagsgade 12.',
                 'image_path' => 'images/gallery/bistro-wide.jpg',
-                'cta_text' => 'Bestil nu',
                 'sort_order' => 10,
             ],
             [
@@ -240,11 +221,9 @@ class DatabaseSeeder extends Seeder
                 'page_slug' => 'contact',
                 'section_key' => 'hero',
                 'section_name' => 'Kontakt — Cover đầu trang',
-                'eyebrow' => 'Øster Farimagsgade 12 · København Ø',
                 'title' => 'Book dit bord i dag',
                 'subtitle' => '… og lad dine smagsløg rejse til Saigon for en enkel aften i dejligt selskab, hyggelig atmosfære og smilende betjening.',
                 'image_path' => 'images/gallery/bistro-cover.jpg',
-                'cta_text' => 'Book bord',
                 'sort_order' => 13,
             ],
             [
@@ -259,9 +238,7 @@ class DatabaseSeeder extends Seeder
                 'page_slug' => 'contact',
                 'section_key' => 'article',
                 'section_name' => 'Kontakt — Bài viết Kontraster på en tallerken',
-                'eyebrow' => 'Læs mere om os',
                 'title' => 'Kontraster på en tallerken',
-                'subtitle' => 'Skrevet af André Bentsen · andre@osterbroliv.dk',
                 'body' => "Men hvor du måske kommer for de vietnamesiske specialiteter, er der en reel risiko for, at du kommer tilbage på grund af de friske cocktails, der er specialdesignet til at passe til de små tapasanretninger.\n\n– Du kan måske godt se det lidt som en slags streetfood, bare serveret i hjemlige rammer. Det skal ikke være som en restaurant, men som en følelse af at være på besøg hjemme hos nogen i Vietnam, siger Sơn Phạm.\n\nHan har boet i København i snart fem år og forsøger at tage én særlig ting fra danskerne med ind i køkkenet: hygge. I Saigoner Bistro samler han kontrastfyldte retter på et bord fyldt med klassiske ingredienser og traditionelle smagsnuancer, fusioneret med moderne teknikker.\n\n– Det betyder noget for mig og for smagen, at vi tillader mad at tage den tid det tager for at opnå den helt autentiske smag. Den skulle gerne smage hjemmelavet, men som en frisk oplevelse. Både i mad og cocktails.\n\nPå Øster Farimagsgade fortæller Sơn Phạm, at naboerne har taget varmt imod personalet. København er blevet et smukt hjem, og Saigon betyder for ham livets krydderi — et helt madland i sig selv.",
                 'image_path' => 'images/gallery/bao-portrait-2.jpg',
                 'extra_data' => [
