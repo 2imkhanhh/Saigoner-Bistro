@@ -14,7 +14,7 @@
             </div>
 
             <div class="col-6 col-md-4 col-lg-2">
-                <h6 class="text-uppercase small fw-bold mb-3" style="color: var(--sb-gold); letter-spacing: 0.1em;">Sider</h6>
+                <h6 class="sb-footer-heading mb-3">Sider</h6>
                 <ul class="list-unstyled d-grid gap-2 small mb-0">
                     <li><a href="{{ route('home') }}">Forside</a></li>
                     <li><a href="{{ route('menu') }}">Menukort</a></li>
@@ -24,7 +24,7 @@
             </div>
 
             <div class="col-6 col-md-4 col-lg-3">
-                <h6 class="text-uppercase small fw-bold mb-3" style="color: var(--sb-gold); letter-spacing: 0.1em;">Find os</h6>
+                <h6 class="sb-footer-heading mb-3">Find os</h6>
                 <ul class="list-unstyled d-grid gap-2 small mb-0">
                     <li><i class="bi bi-geo-alt me-2 sb-text-crimson"></i>{{ $siteSettings['address_street'] ?? '' }}, {{ $siteSettings['address_city'] ?? '' }}</li>
                     <li><i class="bi bi-telephone me-2 sb-text-crimson"></i><a href="tel:{{ preg_replace('/\s+/', '', $siteSettings['phone'] ?? '') }}">{{ $siteSettings['phone'] ?? '' }}</a></li>
@@ -33,7 +33,7 @@
             </div>
 
             <div class="col-md-4 col-lg-3">
-                <h6 class="text-uppercase small fw-bold mb-3" style="color: var(--sb-gold); letter-spacing: 0.1em;">Åbningstider</h6>
+                <h6 class="sb-footer-heading mb-3">Åbningstider</h6>
                 <div class="small d-grid gap-1" style="color: rgba(255, 235, 204, 0.8);">
                     @foreach($globalHours as $hour)
                         <div class="d-flex justify-content-between">

@@ -11,12 +11,12 @@
 
 @section('content')
     <!-- Cover Hero -->
-    <section class="sb-page-hero" style="min-height: 58vh;">
+    <section class="sb-page-hero" style="min-height: 48vh;">
         <img src="{{ asset($hero?->image_path ?? 'images/gallery/bistro-wide.jpg') }}"
             alt="{{ $hero?->title ?? 'Saigoner Bistro Take Away' }}" class="sb-page-hero-bg">
         <div class="sb-page-hero-overlay"></div>
         <div class="container sb-page-hero-content text-center">
-            <div class="mx-auto reveal-up" style="max-width: 720px;">
+            <div class="mx-auto reveal-up" style="max-width: 680px;">
                 @if ($hero?->eyebrow)
                     <span class="sb-eyebrow mb-3"
                         style="background-color: rgba(181,32,37,0.32); border-color: rgba(184,137,64,0.45); color: #ffdda6;">
@@ -42,13 +42,13 @@
                 <div class="row g-4">
                     @foreach ($steps as $step)
                         <div class="col-md-4 reveal-up">
-                            <div class="sb-card p-4 h-100 text-center">
+                            <div class="sb-card p-4 p-lg-5 h-100 text-center">
                                 <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
-                                    style="width: 62px; height: 62px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
+                                    style="width: 60px; height: 60px; background-color: var(--sb-primary-soft); border: 1px solid var(--sb-border-crimson); color: var(--sb-primary);">
                                     <i class="bi {{ $step['icon'] ?? 'bi-check2-circle' }} fs-3"></i>
                                 </div>
                                 <h4 class="mb-2">{{ $step['title'] ?? '' }}</h4>
-                                <p class="mb-0 small" style="color: var(--sb-ink-muted);">{{ $step['desc'] ?? '' }}</p>
+                                <p class="mb-0 small" style="color: var(--sb-ink-muted); line-height: 1.65;">{{ $step['desc'] ?? '' }}</p>
                             </div>
                         </div>
                     @endforeach
@@ -68,7 +68,7 @@
                             <p class="mb-0" style="color: var(--sb-ink-muted);">{{ $cta->subtitle }}</p>
                         @endif
                     </div>
-                    <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-2">
+                    <div class="col-lg-4 text-lg-end d-flex flex-wrap justify-content-lg-end gap-3">
                         <a href="{{ route('menu') }}"
                             class="btn btn-sb-outline">{{ $cta?->extra_data['secondary_cta_text'] ?? 'Se menukort' }}</a>
                         <a href="{{ $siteSettings['takeaway_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"

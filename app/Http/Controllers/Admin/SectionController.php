@@ -19,9 +19,13 @@ class SectionController extends Controller
             ->orderBy('id')
             ->get()
             ->each(function (PageSection $section) {
-                if (is_array($section->extra_data) && array_key_exists('stamp_bottom', $section->extra_data)) {
+                if ($section->page_slug === 'home' && $section->section_key === 'hero') {
+                    $section->eyebrow = null;
+                }
+
+                if (is_array($section->extra_data)) {
                     $extra = $section->extra_data;
-                    unset($extra['stamp_bottom']);
+                    unset($extra['stamp_bottom'], $extra['info_right_label'], $extra['info_right_text']);
                     $section->extra_data = $extra;
                 }
             });
@@ -45,11 +49,13 @@ class SectionController extends Controller
 
         $extraData = $validated['extra_data'] ?? $section->extra_data;
         if (is_array($extraData)) {
-            unset($extraData['stamp_bottom']);
+            unset($extraData['stamp_bottom'], $extraData['info_right_label'], $extraData['info_right_text']);
         }
 
+        $isHomeHero = $section->page_slug === 'home' && $section->section_key === 'hero';
+
         $payload = [
-            'eyebrow' => $validated['eyebrow'] ?? null,
+            'eyebrow' => $isHomeHero ? null : ($validated['eyebrow'] ?? null),
             'title' => $validated['title'] ?? null,
             'subtitle' => $validated['subtitle'] ?? null,
             'body' => $validated['body'] ?? null,

@@ -77,7 +77,7 @@ class DatabaseSeeder extends Seeder
                 'page_slug' => 'home',
                 'section_key' => 'hero',
                 'section_name' => 'Trang chủ — Hero đầu trang',
-                'eyebrow' => 'København Ø · Ved Kartoffelrækkerne',
+                'eyebrow' => null,
                 'title' => 'Oplev Saigons farverige smage i hjertet af København',
                 'subtitle' => 'Besøg Københavns vietnamesiske bistro og gå på opdagelse i vores udvalg af tapasretter, nøje tilberedt efter traditionelle opskrifter — som var du på besøg i Saigons gastronomiske hjemmekøkkener.',
                 'image_path' => 'images/gallery/hero-dish.jpg',
@@ -85,8 +85,6 @@ class DatabaseSeeder extends Seeder
                 'extra_data' => [
                     'highlight_word' => 'Saigons',
                     'secondary_cta_text' => 'Se menukort',
-                    'info_right_label' => 'Åbent Tir – Søn',
-                    'info_right_text' => '+45 4114 2100 · Cocktails & Tapas',
                     'stamp_top' => 'Sàigòner',
                     'stamp_mid' => 'Xin Chào',
                 ],

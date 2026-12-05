@@ -31,23 +31,15 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-up">
-                    @if ($hero?->eyebrow)
-                        <div class="d-inline-flex align-items-center gap-2 mb-3">
-                            <span class="sb-eyebrow">
-                                <i class="bi bi-geo-alt-fill"></i> {{ $hero->eyebrow }}
-                            </span>
-                        </div>
-                    @endif
-
                     <h1 class="sb-hero-title mb-4">{!! $escapedTitle !!}</h1>
 
                     @if ($hero?->subtitle)
-                        <p class="lead mb-4" style="color: var(--sb-ink-muted); font-size: 1.1rem;">
+                        <p class="lead mb-4" style="color: var(--sb-ink-muted); max-width: 520px;">
                             {{ $hero->subtitle }}
                         </p>
                     @endif
 
-                    <div class="d-flex flex-wrap gap-3 mb-4">
+                    <div class="d-flex flex-wrap gap-3">
                         <a href="{{ $siteSettings['booking_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"
                             class="btn btn-sb-coral btn-lg">
                             <i class="bi bi-calendar2-check me-2"></i>{{ $hero?->cta_text ?? 'Book bord' }}
@@ -57,30 +49,15 @@
                                 class="bi bi-arrow-right ms-1"></i>
                         </a>
                     </div>
-
-                    <div class="row gx-5 gy-3 pt-3">
-                        <div class="col-sm-6">
-                            <div class="text-uppercase fw-semibold"
-                                style="font-size: 0.72rem; letter-spacing: 0.12em; color: var(--sb-primary);">Adresse</div>
-                            <div class="fw-medium small">{{ $siteSettings['address_street'] ?? '' }},
-                                {{ $siteSettings['address_city'] ?? '' }}</div>
-                        </div>
-                        <div class="col-sm-6">
-                            <div class="text-uppercase fw-semibold"
-                                style="font-size: 0.72rem; letter-spacing: 0.12em; color: var(--sb-primary);">
-                                {{ $hero?->extra_data['info_right_label'] ?? 'Åbent Tir – Søn' }}</div>
-                            <div class="fw-medium small">{{ $hero?->extra_data['info_right_text'] ?? '' }}</div>
-                        </div>
-                    </div>
                 </div>
 
                 <div class="col-lg-6 reveal-up">
                     <div class="sb-hero-collage">
                         <div class="sb-heritage-stamp">
-                            <span class="text-uppercase fw-bold"
-                                style="font-size: 0.62rem; letter-spacing: 0.14em;">{{ $hero?->extra_data['stamp_top'] ?? 'Sàigòner' }}</span>
+                            <span class="text-uppercase fw-semibold"
+                                style="font-size: 0.6rem; letter-spacing: 0.16em; opacity: 0.92;">{{ $hero?->extra_data['stamp_top'] ?? 'Sàigòner' }}</span>
                             <span
-                                class="font-display fs-5 lh-1 mt-1">{{ $hero?->extra_data['stamp_mid'] ?? 'Xin Chào' }}</span>
+                                class="font-display fst-italic lh-1 mt-1" style="font-size: 1.38rem; font-weight: 600;">{{ $hero?->extra_data['stamp_mid'] ?? 'Xin Chào' }}</span>
                         </div>
 
                         <div class="sb-hero-arch">
@@ -96,9 +73,9 @@
     </section>
 
     <!-- 2. Heritage Story + Staggered Saigon Gallery -->
-    <section class="sb-section sb-section-soft">
+    <section class="sb-section sb-section-soft border-top" style="border-color: var(--sb-gold-soft) !important;">
         <div class="container">
-            <div class="row g-5 align-items-start">
+            <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-5 reveal-up">
                     <div class="sb-menu-frame">
                         <span class="sb-corner sb-corner--tl"></span>
@@ -113,20 +90,20 @@
                         <div class="sb-divider mb-4"></div>
 
                         @if ($about?->subtitle)
-                            <p class="fw-semibold mb-3 sb-text-crimson">{{ $about->subtitle }}</p>
+                            <p class="fw-semibold mb-3 sb-text-crimson" style="font-size: 0.96rem;">{{ $about->subtitle }}</p>
                         @endif
 
                         @foreach ($aboutParagraphs as $paragraph)
-                            <p class="{{ $loop->first ? 'sb-dropcap' : '' }}" style="color: var(--sb-ink-muted);">
+                            <p class="{{ $loop->first ? 'sb-dropcap' : '' }}" style="color: var(--sb-ink-muted); font-size: 0.95rem;">
                                 {{ $paragraph }}</p>
                         @endforeach
 
-                        <div class="pt-3 mt-3 border-top d-flex align-items-center justify-content-between"
+                        <div class="pt-3 mt-4 border-top d-flex align-items-center justify-content-between"
                             style="border-color: var(--sb-gold-soft) !important;">
                             <span
-                                class="font-display fst-italic fs-5 sb-text-crimson">{{ $about?->extra_data['signature'] ?? 'Velbekomme – Xin chào' }}</span>
-                            <span class="small text-uppercase fw-semibold"
-                                style="letter-spacing: 0.1em; color: var(--sb-gold);">{{ $about?->extra_data['location_tag'] ?? 'København Ø' }}</span>
+                                class="font-display fst-italic sb-text-crimson" style="font-size: 1.38rem; font-weight: 600;">{{ $about?->extra_data['signature'] ?? 'Velbekomme – Xin chào' }}</span>
+                            <span class="text-uppercase fw-semibold"
+                                style="font-size: 0.72rem; letter-spacing: 0.14em; color: var(--sb-gold);">{{ $about?->extra_data['location_tag'] ?? 'København Ø' }}</span>
                         </div>
                     </div>
                 </div>
@@ -135,7 +112,7 @@
                     <div class="row g-3">
                         @foreach ($aboutGallery as $photo)
                             <div class="col-6 col-md-4">
-                                <div class="sb-photo-tile" style="aspect-ratio: 4/5;"
+                                <div class="sb-photo-tile" style="aspect-ratio: 4/4.6;"
                                     data-lightbox-src="{{ asset($photo->image_path) }}"
                                     data-lightbox-caption="{{ $photo->caption ?? 'Saigoner Bistro' }}">
                                     <img src="{{ asset($photo->image_path) }}"
@@ -157,7 +134,7 @@
     <section class="sb-section sb-pattern-tile border-top border-bottom"
         style="border-color: var(--sb-gold-soft) !important;">
         <div class="container">
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-5 reveal-up">
                     @if ($kitchenGallery->isNotEmpty())
                         @php($firstKitchen = $kitchenGallery->first())
@@ -177,7 +154,7 @@
                             <div class="row g-3 mt-1">
                                 @foreach ($kitchenGallery->slice(1) as $item)
                                     <div class="col-6">
-                                        <div class="sb-photo-tile" style="aspect-ratio: 4/3;"
+                                        <div class="sb-photo-tile" style="aspect-ratio: 4/3.4;"
                                             data-lightbox-src="{{ asset($item->image_path) }}"
                                             data-lightbox-caption="{{ $item->caption ?? 'Saigoner Bistro' }}">
                                             <img src="{{ asset($item->image_path) }}"
@@ -197,12 +174,12 @@
                         <span class="sb-corner sb-corner--bl"></span>
                         <span class="sb-corner sb-corner--br"></span>
 
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                             @if ($kitchen?->eyebrow)
                                 <span class="sb-eyebrow">{{ $kitchen->eyebrow }}</span>
                             @endif
                             @if ($kitchen?->subtitle)
-                                <span class="font-display fw-semibold sb-text-crimson">{{ $kitchen->subtitle }}</span>
+                                <span class="font-display fw-semibold sb-text-crimson" style="font-size: 1.25rem;">{{ $kitchen->subtitle }}</span>
                             @endif
                         </div>
                         <h2 class="h2 mb-3">{{ $kitchen?->title }}</h2>
@@ -211,24 +188,23 @@
                             @foreach ($dishes as $dish)
                                 <div class="sb-dish-row">
                                     <div>
-                                        <div class="fw-semibold font-serif fs-5">
+                                        <div class="sb-dish-title">
                                             {{ $dish->name }}
                                             @if ($dish->price_text)
-                                                <span class="sb-text-crimson fs-6 ms-2">{{ $dish->price_text }}</span>
+                                                <span class="sb-text-crimson ms-2" style="font-size: 1.05rem;">{{ $dish->price_text }}</span>
                                             @endif
                                         </div>
                                         @if ($dish->description)
-                                            <div class="small" style="color: var(--sb-ink-muted);">
+                                            <div class="small" style="color: var(--sb-ink-muted); line-height: 1.6;">
                                                 {{ $dish->description }}</div>
                                         @endif
                                     </div>
-                                    <span
-                                        class="small text-uppercase fw-semibold sb-text-crimson text-nowrap">{{ $dish->category_tag }}</span>
+                                    <span class="sb-dish-tag">{{ $dish->category_tag }}</span>
                                 </div>
                             @endforeach
                         </div>
 
-                        <div class="d-flex flex-wrap gap-3">
+                        <div class="d-flex flex-wrap gap-3 pt-1">
                             <a href="{{ route('menu') }}" class="btn btn-sb-coral">
                                 {{ $kitchen?->cta_text ?? 'Se hele menukortet' }} <i class="bi bi-arrow-right ms-1"></i>
                             </a>
@@ -245,7 +221,7 @@
     <!-- 4. Saigoner Spirit & Chef Son Pham -->
     <section class="sb-section sb-section-dark sb-pattern-dark">
         <div class="container">
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-7 reveal-up">
                     @if ($spirit?->eyebrow)
                         <span class="sb-eyebrow mb-3"
@@ -253,9 +229,9 @@
                             {{ $spirit->eyebrow }}
                         </span>
                     @endif
-                    <h2 class="display-6 mb-3 font-display">{{ $spirit?->title }}</h2>
+                    <h2 class="sb-section-title mb-3">{{ $spirit?->title }}</h2>
                     @if ($spirit?->subtitle)
-                        <p class="mb-4" style="color: rgba(255, 235, 204, 0.82);">{{ $spirit->subtitle }}</p>
+                        <p class="mb-4" style="color: rgba(255, 235, 204, 0.8); max-width: 600px;">{{ $spirit->subtitle }}</p>
                     @endif
 
                     <div class="row g-3">
@@ -266,8 +242,8 @@
                                         <span class="sb-trait-num">{{ $trait->number_label }}</span>
                                         <span class="sb-trait-line" aria-hidden="true"></span>
                                     </div>
-                                    <h6 class="mb-1 fw-semibold" style="color: var(--sb-bg);">{{ $trait->title }}</h6>
-                                    <p class="small mb-0" style="color: rgba(255, 235, 204, 0.76);">
+                                    <h6 class="mb-1 fw-semibold" style="color: var(--sb-bg); font-size: 0.96rem;">{{ $trait->title }}</h6>
+                                    <p class="small mb-0" style="color: rgba(255, 235, 204, 0.74); line-height: 1.62;">
                                         {{ $trait->description }}</p>
                                 </div>
                             </div>
@@ -280,12 +256,12 @@
                         style="border-color: var(--sb-gold) !important; background: rgba(255,235,204,0.04);">
                         <div class="rounded-3 overflow-hidden" style="background: rgba(255,235,204,0.06);">
                             <img src="{{ asset($spirit?->image_path ?? 'images/gallery/chef-son-pham.jpg') }}"
-                                alt="Køkkenchef" class="w-100" style="aspect-ratio: 1/1; object-fit: cover;">
+                                alt="Køkkenchef" class="w-100" style="aspect-ratio: 4/4.3; object-fit: cover;">
                             <div class="p-4">
-                                <blockquote class="mb-2 fst-italic font-serif fs-5" style="color: var(--sb-bg);">
+                                <blockquote class="sb-chef-quote mb-3">
                                     {{ $spirit?->body }}
                                 </blockquote>
-                                <div class="small fw-semibold" style="color: var(--sb-gold);">
+                                <div class="small fw-semibold" style="color: var(--sb-gold); letter-spacing: 0.04em;">
                                     {{ $spirit?->extra_data['chef_attribution'] ?? '' }}
                                 </div>
                             </div>
@@ -300,11 +276,11 @@
     @if ($reviews->isNotEmpty())
         <section class="sb-section sb-section-alt">
             <div class="container">
-                <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 640px;">
+                <div class="text-center mx-auto mb-5 reveal-up" style="max-width: 600px;">
                     @if ($reviewsHeader?->eyebrow)
-                        <span class="sb-eyebrow mb-2">{{ $reviewsHeader->eyebrow }}</span>
+                        <span class="sb-eyebrow mb-3">{{ $reviewsHeader->eyebrow }}</span>
                     @endif
-                    <h2 class="display-6 mb-2 font-display">{{ $reviewsHeader?->title ?? 'Hvad vores gæster siger' }}</h2>
+                    <h2 class="sb-section-title mb-2">{{ $reviewsHeader?->title ?? 'Hvad vores gæster siger' }}</h2>
                     @if ($reviewsHeader?->subtitle)
                         <p class="mb-0" style="color: var(--sb-ink-muted);">{{ $reviewsHeader->subtitle }}</p>
                     @endif
@@ -318,14 +294,14 @@
                                     <div class="carousel-item {{ $index === 0 ? 'active' : '' }}">
                                         <div class="sb-quote-card p-4 p-md-5">
                                             <div
-                                                class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+                                                class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-4">
                                                 <div class="d-flex align-items-center gap-3">
-                                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-bold fs-5 flex-shrink-0"
-                                                        style="width: 52px; height: 52px; background-color: var(--sb-primary); color: #fff;">
+                                                    <div class="rounded-circle d-flex align-items-center justify-content-center fw-semibold flex-shrink-0 font-display"
+                                                        style="width: 48px; height: 48px; background-color: var(--sb-primary); color: #fff; font-size: 1.35rem;">
                                                         {{ mb_strtoupper(mb_substr($review->author_name, 0, 1)) }}
                                                     </div>
                                                     <div>
-                                                        <h5 class="mb-0 font-serif">{{ $review->author_name }}</h5>
+                                                        <h5 class="mb-0 font-serif" style="font-size: 1.3rem;">{{ $review->author_name }}</h5>
                                                         <div class="small" style="color: var(--sb-ink-muted);">
                                                             {{ $review->review_date }}</div>
                                                     </div>
@@ -338,7 +314,7 @@
                                                     @endfor
                                                 </div>
                                             </div>
-                                            <p class="fs-4 font-serif mb-0" style="line-height: 1.5;">
+                                            <p class="sb-quote-text mb-0">
                                                 {{ $review->quote }}
                                             </p>
                                         </div>
@@ -386,19 +362,19 @@
                 <span class="sb-corner sb-corner--bl"></span>
                 <span class="sb-corner sb-corner--br"></span>
 
-                <div class="mx-auto py-2" style="max-width: 760px;">
+                <div class="mx-auto py-3" style="max-width: 700px;">
                     @if ($cta?->eyebrow)
                         <span class="sb-eyebrow mb-3">{{ $cta->eyebrow }}</span>
                     @endif
                     <div class="sb-ornament-divider justify-content-center mb-3">
-                        <span class="small text-uppercase fw-semibold"
-                            style="letter-spacing: 0.14em;">{{ $cta?->extra_data['brand_label'] ?? 'Sàigòner Bistro' }}</span>
+                        <span class="text-uppercase fw-semibold"
+                            style="font-size: 0.72rem; letter-spacing: 0.16em;">{{ $cta?->extra_data['brand_label'] ?? 'Sàigòner Bistro' }}</span>
                     </div>
-                    <h2 class="display-6 mb-3 font-display">{{ $cta?->title }}</h2>
+                    <h2 class="sb-cta-title mb-3">{{ $cta?->title }}</h2>
                     @if ($cta?->subtitle)
-                        <p class="mb-4" style="color: var(--sb-ink-muted);">{{ $cta->subtitle }}</p>
+                        <p class="mb-4 mx-auto" style="color: var(--sb-ink-muted); max-width: 600px;">{{ $cta->subtitle }}</p>
                     @endif
-                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                    <div class="d-flex flex-wrap justify-content-center gap-3 pt-1">
                         <a href="{{ route('menu') }}" class="btn btn-sb-outline">Se menukort</a>
                         <a href="{{ $siteSettings['booking_url'] ?? '#' }}" target="_blank" rel="noopener noreferrer"
                             class="btn btn-sb-coral">

@@ -118,19 +118,19 @@
     @if ($article)
         <section class="sb-section sb-section-soft border-top" style="border-color: var(--sb-gold-soft) !important;">
             <div class="container">
-                <div class="mb-4 reveal-up">
+                <div class="mb-5 reveal-up">
                     @if ($article->eyebrow)
                         <span class="sb-eyebrow mb-2">{{ $article->eyebrow }}</span>
                     @endif
-                    <h2 class="display-6 mb-1 font-display">{{ $article->title }}</h2>
+                    <h2 class="sb-section-title mb-1">{{ $article->title }}</h2>
                     @if ($article->subtitle)
                         <p class="small mb-0" style="color: var(--sb-ink-muted);">{{ $article->subtitle }}</p>
                     @endif
                 </div>
 
-                <div class="row g-5 align-items-start">
+                <div class="row g-4 g-xl-5 align-items-start">
                     <div class="col-lg-5 reveal-up">
-                        <div class="sb-photo-tile mb-4" style="aspect-ratio: 3/4.6;"
+                        <div class="sb-photo-tile mb-4" style="aspect-ratio: 4/5;"
                             data-lightbox-src="{{ asset($article->image_path ?? 'images/gallery/bao-portrait-2.jpg') }}"
                             data-lightbox-caption="{{ $article->extra_data['image_caption'] ?? 'Saigoner Bistro' }}">
                             <img src="{{ asset($article->image_path ?? 'images/gallery/bao-portrait-2.jpg') }}"
@@ -142,7 +142,7 @@
                             </div>
                         </div>
                         @if (!empty($article->extra_data['lead_caption']))
-                            <p style="color: var(--sb-ink-muted);">{{ $article->extra_data['lead_caption'] }}</p>
+                            <p class="sb-article-lead mb-0">{{ $article->extra_data['lead_caption'] }}</p>
                         @endif
                     </div>
 
