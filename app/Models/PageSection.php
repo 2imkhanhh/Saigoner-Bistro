@@ -10,7 +10,6 @@ class PageSection extends Model
         'page_slug',
         'section_key',
         'section_name',
-        'eyebrow',
         'title',
         'subtitle',
         'body',

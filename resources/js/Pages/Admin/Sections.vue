@@ -21,7 +21,6 @@ const savingId = ref(null);
 
 props.sections.forEach((s) => {
     forms[s.id] = {
-        eyebrow: s.eyebrow ?? '',
         title: s.title ?? '',
         subtitle: s.subtitle ?? '',
         body: s.body ?? '',
@@ -111,15 +110,6 @@ const extraLabels = {
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div v-if="section.eyebrow !== null">
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-[#62534d] mb-1">Nhãn nhỏ (Eyebrow)</label>
-                        <input
-                            v-model="forms[section.id].eyebrow"
-                            type="text"
-                            class="w-full rounded-xl border border-[#b88940]/45 px-3.5 py-2 text-sm focus:outline-none focus:border-[#b52025]"
-                        />
-                    </div>
-
                     <div v-if="section.cta_text !== null">
                         <label class="block text-xs font-semibold uppercase tracking-wider text-[#62534d] mb-1">Chữ trên nút CTA chính</label>
                         <input

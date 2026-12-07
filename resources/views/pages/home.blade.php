@@ -35,9 +35,6 @@
         <div class="container">
             <div class="row align-items-center g-5">
                 <div class="col-lg-6 reveal-up">
-                    @if ($hero?->eyebrow)
-                        <span class="sb-eyebrow mb-3">{{ $hero->eyebrow }}</span>
-                    @endif
                     <h1 class="sb-hero-title mb-4">{!! $escapedTitle !!}</h1>
 
                     @if ($hero?->subtitle)
@@ -78,9 +75,6 @@
             <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-5 reveal-up">
                     <div class="sb-menu-frame">
-                        @if ($about?->eyebrow)
-                            <span class="sb-eyebrow mb-3">{{ $about->eyebrow }}</span>
-                        @endif
                         <h2 class="h2 mb-3">{{ $about?->title }}</h2>
                         <div class="sb-divider mb-4"></div>
 
@@ -161,14 +155,11 @@
 
                 <div class="col-lg-7 reveal-up">
                     <div class="sb-menu-frame">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            @if ($kitchen?->eyebrow)
-                                <span class="sb-eyebrow">{{ $kitchen->eyebrow }}</span>
-                            @endif
-                            @if ($kitchen?->subtitle)
+                        @if ($kitchen?->subtitle)
+                            <div class="mb-2">
                                 <span class="sb-kitchen-subtitle">{{ $kitchen->subtitle }}</span>
-                            @endif
-                        </div>
+                            </div>
+                        @endif
                         <h2 class="h2 mb-3">{{ $kitchen?->title }}</h2>
 
                         <div class="mb-4">
@@ -211,9 +202,6 @@
         <div class="container">
             <div class="row g-4 g-xl-5 align-items-center">
                 <div class="col-lg-7 reveal-up">
-                    @if ($spirit?->eyebrow)
-                        <span class="sb-eyebrow sb-eyebrow--light mb-3">{{ $spirit->eyebrow }}</span>
-                    @endif
                     <h2 class="sb-section-title mb-3">{{ $spirit?->title }}</h2>
                     @if ($spirit?->subtitle)
                         <p class="sb-text-dark-body sb-measure-md mb-4">{{ $spirit->subtitle }}</p>
@@ -258,9 +246,6 @@
         <section class="sb-section sb-section-soft sb-reviews-section">
             <div class="container">
                 <div class="text-center mx-auto mb-4 sb-section-header reveal-up">
-                    @if ($reviewsHeader?->eyebrow)
-                        <span class="sb-eyebrow sb-eyebrow--center mb-2">{{ $reviewsHeader->eyebrow }}</span>
-                    @endif
                     <h2 class="sb-section-title mb-0">{{ $reviewsHeader?->title ?? 'Hvad vores gæster siger' }}</h2>
                 </div>
 
@@ -336,9 +321,6 @@
         <div class="sb-cta-banner-overlay" aria-hidden="true"></div>
         <div class="container sb-cta-banner-content text-center">
             <div class="mx-auto sb-cta-banner-inner reveal-up">
-                @if ($cta?->eyebrow)
-                    <span class="sb-eyebrow sb-eyebrow--center sb-eyebrow--light mb-3">{{ $cta->eyebrow }}</span>
-                @endif
                 <h2 class="sb-cta-banner-title mb-3">{{ $cta?->title }}</h2>
                 @if ($cta?->subtitle)
                     <p class="sb-cta-banner-subtitle mx-auto mb-4">{{ $cta->subtitle }}</p>

@@ -19,10 +19,6 @@ class SectionController extends Controller
             ->orderBy('id')
             ->get()
             ->each(function (PageSection $section) {
-                if ($section->page_slug === 'home' && $section->section_key === 'hero') {
-                    $section->eyebrow = null;
-                }
-
                 if (is_array($section->extra_data)) {
                     $extra = $section->extra_data;
                     unset($extra['stamp_bottom'], $extra['info_right_label'], $extra['info_right_text']);
@@ -38,7 +34,6 @@ class SectionController extends Controller
     public function update(Request $request, PageSection $section): RedirectResponse
     {
         $validated = $request->validate([
-            'eyebrow' => ['nullable', 'string', 'max:255'],
             'title' => ['nullable', 'string', 'max:500'],
             'subtitle' => ['nullable', 'string', 'max:2000'],
             'body' => ['nullable', 'string'],
@@ -52,10 +47,7 @@ class SectionController extends Controller
             unset($extraData['stamp_bottom'], $extraData['info_right_label'], $extraData['info_right_text']);
         }
 
-        $isHomeHero = $section->page_slug === 'home' && $section->section_key === 'hero';
-
         $payload = [
-            'eyebrow' => $isHomeHero ? null : ($validated['eyebrow'] ?? null),
             'title' => $validated['title'] ?? null,
             'subtitle' => $validated['subtitle'] ?? null,
             'body' => $validated['body'] ?? null,

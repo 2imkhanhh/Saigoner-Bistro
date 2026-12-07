@@ -130,47 +130,6 @@ a {
                 transform var(--sb-duration-fast) var(--sb-ease-out);
 }
 
-/* Editorial Eyebrow / Restaurant Sub-label */
-.sb-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    font-family: var(--sb-font-sans);
-    font-size: var(--sb-fs-eyebrow);
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--sb-primary);
-    line-height: 1.2;
-}
-
-.sb-eyebrow::before {
-    content: '';
-    display: inline-block;
-    width: 22px;
-    height: 1px;
-    background-color: var(--sb-gold);
-    flex-shrink: 0;
-}
-
-.sb-eyebrow--center::after {
-    content: '';
-    display: inline-block;
-    width: 22px;
-    height: 1px;
-    background-color: var(--sb-gold);
-    flex-shrink: 0;
-}
-
-.sb-eyebrow--light {
-    color: var(--sb-tertiary);
-}
-
-.sb-eyebrow--light::before,
-.sb-eyebrow--light::after {
-    background-color: var(--sb-gold);
-}
-
 /* Drop-cap heritage letter */
 .sb-dropcap::first-letter {
     float: left;
@@ -774,16 +733,6 @@ a {
 
     .sb-page-hero-content {
         padding: 3rem 0;
-    }
-
-    .sb-eyebrow {
-        font-size: 0.68rem;
-        letter-spacing: 0.15em;
-    }
-
-    .sb-eyebrow::before,
-    .sb-eyebrow--center::after {
-        width: 16px;
     }
 
     .sb-footer-main {

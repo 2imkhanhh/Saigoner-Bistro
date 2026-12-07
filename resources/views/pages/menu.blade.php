@@ -31,9 +31,9 @@
     <!-- Menu Cards Showcase -->
     <section class="sb-section sb-pattern-tile">
         <div class="container">
-            @if ($showcase?->eyebrow)
+            @if ($showcase?->title)
                 <div class="mb-4 reveal-up">
-                    <h2 class="sb-section-title mb-0">{{ $showcase->eyebrow }}</h2>
+                    <h2 class="sb-section-title mb-0">{{ $showcase->title }}</h2>
                 </div>
             @endif
 
